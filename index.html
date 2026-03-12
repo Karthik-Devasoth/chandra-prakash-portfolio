@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Chandra Prakash Devasoth — Cybersecurity Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --transition: 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  [data-theme="dark"] {
+    --bg: #080808;
+    --bg2: #111111;
+    --bg3: #1a1a1a;
+    --surface: #161616;
+    --border: rgba(146, 138, 138, 0.83);
+    --text: #f0ede8;
+    --text-muted: rgba(240,237,232,0.45);
+    --text-subtle: rgba(240,237,232,0.22);
+    --accent: #888880;
+    --accent2: #838180;
+    --glow: rgba(232,255,0,0.12);
+    --card-bg: #131313;
+    --tag-bg: rgba(232,255,0,0.08);
+    --tag-text: #c3c4bc;
+    --nav-bg: rgba(8,8,8,0.88);
+    --toggle-bg: #1a1a1a;
+  }
+
+  [data-theme="light"] {
+    --bg: #d6d6d6;
+    --bg2: #c8c8c8;
+    --bg3: #e0ddd6;
+    --surface: #c0c0c0;
+    --border: rgba(0,0,0,0.08);
+    --text: #0d0d0d;
+    --text-muted: rgba(13,13,13,0.5);
+    --text-subtle: rgba(13,13,13,0.25);
+    --accent: #1a1a1a;
+    --accent2: #ff3c00;
+    --glow: rgba(255,60,0,0.08);
+    --card-bg: #d1cdcd;
+    --tag-bg: rgba(13,13,13,0.06);
+    --tag-text: #0d0d0d;
+    --nav-bg: rgba(245,243,238,0.9);
+    --toggle-bg: #b7b7b7;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    transition: background var(--transition), color var(--transition);
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 48px;
+    height: 72px;
+    background: var(--nav-bg);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    transition: background var(--transition);
+  }
+
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 0.05em;
+    color: var(--text);
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 40px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--text-muted);
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--text); }
+
+  .nav-right { display: flex; align-items: center; gap: 24px; }
+
+  .theme-toggle {
+    width: 52px;
+    height: 28px;
+    background: var(--toggle-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    cursor: pointer;
+    position: relative;
+    transition: background var(--transition);
+  }
+
+  .theme-toggle::after {
+    content: '';
+    position: absolute;
+    top: 4px; left: 4px;
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    background: var(--text);
+    transition: transform var(--transition), background var(--transition);
+  }
+
+  [data-theme="light"] .theme-toggle::after { transform: translateX(24px); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 0 48px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -52%);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(120px, 20vw, 280px);
+    letter-spacing: -0.02em;
+    color: var(--text-subtle);
+    white-space: nowrap;
+    pointer-events: none;
+    user-select: none;
+    line-height: 1;
+    transition: color var(--transition);
+  }
+
+  .hero-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 24px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.2s forwards;
+  }
+
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(72px, 11vw, 160px);
+    line-height: 0.92;
+    letter-spacing: -0.01em;
+    color: var(--text);
+    margin-bottom: 40px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.35s forwards;
+    transition: color var(--transition);
+  }
+
+  .hero-title span {
+    color: var(--accent);
+    display: inline-block;
+    transition: color var(--transition);
+  }
+
+  [data-theme="light"] .hero-title span { color: var(--accent2); }
+
+  .hero-bottom {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.5s forwards;
+  }
+
+  .hero-desc {
+    max-width: 480px;
+    font-size: 17px;
+    font-weight: 300;
+    color: var(--text-muted);
+    line-height: 1.7;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 56px;
+    text-align: right;
+  }
+
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 52px;
+    line-height: 1;
+    color: var(--text);
+    display: block;
+    transition: color var(--transition);
+  }
+
+  .stat-label {
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-top: 4px;
+  }
+
+  .scroll-cue {
+    position: absolute;
+    bottom: 48px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    opacity: 0;
+    animation: fadeIn 1s 1.2s forwards;
+  }
+
+  .scroll-cue span {
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-subtle);
+  }
+
+  .scroll-line {
+    width: 1px;
+    height: 48px;
+    background: linear-gradient(to bottom, var(--text-muted), transparent);
+    animation: scrollPulse 2s infinite;
+  }
+
+  /* SECTIONS */
+  section {
+    padding: 140px 48px;
+    border-top: 1px solid var(--border);
+    transition: border-color var(--transition);
+  }
+
+  .section-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 20px;
+    transition: color var(--transition);
+  }
+
+  [data-theme="light"] .section-eyebrow { color: var(--accent2); }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(48px, 7vw, 96px);
+    line-height: 0.95;
+    letter-spacing: -0.01em;
+    color: var(--text);
+    margin-bottom: 80px;
+    transition: color var(--transition);
+  }
+
+  /* EXPERIENCE */
+  .experience-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+  }
+
+  .exp-card {
+    background: var(--card-bg);
+    padding: 56px;
+    transition: background var(--transition);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .exp-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 0;
+    background: var(--accent);
+    transition: height 0.5s cubic-bezier(0.16,1,0.3,1), background var(--transition);
+  }
+
+  [data-theme="light"] .exp-card::before { background: var(--accent2); }
+
+  .exp-card:hover::before { height: 100%; }
+
+  .exp-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 32px;
+  }
+
+  .exp-company {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    letter-spacing: 0.02em;
+    color: var(--text);
+    transition: color var(--transition);
+  }
+
+  .exp-period {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+    text-align: right;
+    line-height: 1.4;
+  }
+
+  .exp-role {
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 28px;
+    font-weight: 500;
+    transition: color var(--transition);
+  }
+
+  [data-theme="light"] .exp-role { color: var(--accent2); }
+
+  .exp-bullets {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .exp-bullets li {
+    font-size: 14px;
+    color: var(--text-muted);
+    padding-left: 20px;
+    position: relative;
+    line-height: 1.65;
+    font-weight: 300;
+  }
+
+  .exp-bullets li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--text-subtle);
+    font-size: 12px;
+  }
+
+  /* SKILLS */
+  .skills-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 2px;
+  }
+
+  .skill-block {
+    background: var(--card-bg);
+    padding: 48px;
+    transition: background var(--transition);
+  }
+
+  .skill-block-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 0.04em;
+    color: var(--text);
+    margin-bottom: 28px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+    transition: color var(--transition), border-color var(--transition);
+  }
+
+  .skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .tag {
+    background: var(--tag-bg);
+    color: var(--tag-text);
+    padding: 6px 14px;
+    border-radius: 2px;
+    font-size: 12px;
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 0.04em;
+    transition: background var(--transition), color var(--transition);
+    border: 1px solid var(--border);
+  }
+
+  /* CERTS */
+  .certs-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+  }
+
+  .cert-card {
+    background: var(--card-bg);
+    padding: 48px 36px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 220px;
+    transition: background var(--transition);
+    position: relative;
+    overflow: hidden;
+    cursor: default;
+  }
+
+  .cert-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--glow);
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+
+  .cert-card:hover::after { opacity: 1; }
+
+  .cert-icon {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 48px;
+    line-height: 1;
+    color: var(--text-subtle);
+    transition: color var(--transition);
+  }
+
+  .cert-name {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text);
+    line-height: 1.4;
+    margin-top: 16px;
+    transition: color var(--transition);
+  }
+
+  .cert-org {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-top: 8px;
+  }
+
+  /* PROJECTS */
+  .projects-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .project-card {
+    background: var(--card-bg);
+    padding: 64px;
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 80px;
+    align-items: start;
+    transition: background var(--transition);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .project-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 80px;
+    color: var(--text-subtle);
+    line-height: 1;
+    transition: color var(--transition);
+  }
+
+  .project-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 40px;
+    color: var(--text);
+    line-height: 1.05;
+    margin-bottom: 20px;
+    letter-spacing: 0.01em;
+    transition: color var(--transition);
+  }
+
+  .project-desc {
+    font-size: 15px;
+    color: var(--text-muted);
+    font-weight: 300;
+    line-height: 1.7;
+    margin-bottom: 28px;
+  }
+
+  /* CONTACT */
+  .contact-section {
+    padding: 140px 48px;
+    background: var(--bg2);
+    transition: background var(--transition);
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .contact-big {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(56px, 8vw, 112px);
+    line-height: 0.92;
+    color: var(--text);
+    transition: color var(--transition);
+  }
+
+  .contact-big span { color: var(--accent); transition: color var(--transition); }
+  [data-theme="light"] .contact-big span { color: var(--accent2); }
+
+  .contact-details {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .contact-item {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding-bottom: 32px;
+    border-bottom: 1px solid var(--border);
+    transition: border-color var(--transition);
+  }
+
+  .contact-item:last-child { border-bottom: none; padding-bottom: 0; }
+
+  .contact-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--text-subtle);
+  }
+
+  .contact-value {
+    font-size: 16px;
+    color: var(--text);
+    font-weight: 400;
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .contact-value:hover { color: var(--accent); }
+  [data-theme="light"] .contact-value:hover { color: var(--accent2); }
+
+  /* FOOTER */
+  footer {
+    padding: 40px 48px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: border-color var(--transition);
+  }
+
+  .footer-text {
+    font-size: 12px;
+    color: var(--text-subtle);
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 0.08em;
+  }
+
+  .footer-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    color: var(--text-muted);
+    letter-spacing: 0.08em;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(32px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    to { opacity: 1; }
+  }
+
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 1; }
+  }
+
+  /* REVEAL */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.9s cubic-bezier(0.16,1,0.3,1), transform 0.9s cubic-bezier(0.16,1,0.3,1);
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+
+  /* MARQUEE */
+  .marquee-wrapper {
+    overflow: hidden;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 20px 0;
+    background: var(--bg2);
+    transition: background var(--transition), border-color var(--transition);
+  }
+
+  .marquee-track {
+    display: flex;
+    gap: 64px;
+    animation: marquee 22s linear infinite;
+    width: max-content;
+  }
+
+  .marquee-item {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 0.1em;
+    color: var(--text-subtle);
+    white-space: nowrap;
+    transition: color var(--transition);
+  }
+
+  .marquee-item span {
+    color: var(--accent);
+    margin-right: 64px;
+    transition: color var(--transition);
+  }
+
+  [data-theme="light"] .marquee-item span { color: var(--accent2); }
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    nav { padding: 0 24px; }
+    .nav-links { display: none; }
+    .hero { padding: 0 24px 64px; }
+    section { padding: 100px 24px; }
+    .experience-grid, .skills-layout, .certs-row, .contact-grid { grid-template-columns: 1fr; }
+    .project-card { grid-template-columns: 1fr; gap: 24px; padding: 40px 24px; }
+    .hero-bottom { flex-direction: column; gap: 40px; align-items: flex-start; }
+    .hero-stats { text-align: left; }
+    .contact-section { padding: 100px 24px; }
+    footer { padding: 32px 24px; flex-direction: column; gap: 12px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">CP Devasoth</div>
+  <ul class="nav-links">
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#certifications">Certifications</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme"></button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-text">SECURE</div>
+  <p class="hero-eyebrow">// Cybersecurity Engineer · College Park, MD</p>
+  <h1 class="hero-title">
+    CHANDRA<br>PRAKASH<br><span>DEVASOTH</span>
+  </h1>
+  <div class="hero-bottom">
+    <p class="hero-desc">
+      Building zero-trust architectures, automating security at scale, and protecting the endpoints of tomorrow. 5+ years securing enterprise infrastructure across cloud, endpoint, and identity.
+    </p>
+    <div class="hero-stats">
+      <div>
+        <span class="stat-num">50K+</span>
+        <p class="stat-label">Endpoints Secured</p>
+      </div>
+      <div>
+        <span class="stat-num">95%</span>
+        <p class="stat-label">Time Reduction</p>
+      </div>
+      <div>
+        <span class="stat-num">100K+</span>
+        <p class="stat-label">Users Migrated</p>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-cue">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrapper">
+  <div class="marquee-track">
+    <span class="marquee-item">Zero Trust <span>✦</span></span>
+    <span class="marquee-item">Cloud Security <span>✦</span></span>
+    <span class="marquee-item">IAM & PAM <span>✦</span></span>
+    <span class="marquee-item">Data Loss Prevention <span>✦</span></span>
+    <span class="marquee-item">Penetration Testing <span>✦</span></span>
+    <span class="marquee-item">Active Directory <span>✦</span></span>
+    <span class="marquee-item">AWS Security <span>✦</span></span>
+    <span class="marquee-item">Endpoint Hardening <span>✦</span></span>
+    <span class="marquee-item">Zero Trust <span>✦</span></span>
+    <span class="marquee-item">Cloud Security <span>✦</span></span>
+    <span class="marquee-item">IAM & PAM <span>✦</span></span>
+    <span class="marquee-item">Data Loss Prevention <span>✦</span></span>
+    <span class="marquee-item">Penetration Testing <span>✦</span></span>
+    <span class="marquee-item">Active Directory <span>✦</span></span>
+    <span class="marquee-item">AWS Security <span>✦</span></span>
+    <span class="marquee-item">Endpoint Hardening <span>✦</span></span>
+  </div>
+</div>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-eyebrow reveal">// 01 — Professional Experience</div>
+  <h2 class="section-title reveal">WHERE I'VE<br>MADE IMPACT</h2>
+
+  <div class="experience-grid">
+
+    <div class="exp-card reveal">
+      <div class="exp-card-header">
+        <div class="exp-company">Synopsys</div>
+        <div class="exp-period">June 2024<br>Present</div>
+      </div>
+      <div class="exp-role">Cybersecurity Engineer — Enterprise Security</div>
+      <ul class="exp-bullets">
+        <li>Built Java and C# applications using Microsoft Information Protection (MIP) SDK to automate sensitivity labeling and enforce data compliance across the org.</li>
+        <li>Automated SSL certificate deployment, cutting IT waiting time by 95%. Automated Zscaler OTP retrieval, reducing support time by 90%.</li>
+        <li>Designed security architecture and deployed endpoint protection (Zscaler ZIA, DLP, command blocking) across 50,000+ machines — boosting endpoint security by 50%.</li>
+        <li>Led migration from Digital Guardian to Zscaler DLP. Developed Microsoft Purview and Zscaler policies for source code protection using regex-based file monitoring.</li>
+        <li>Partnered with Microsoft engineers to resolve critical Purview issues and drive product improvements.</li>
+      </ul>
+    </div>
+
+    <div class="exp-card reveal reveal-delay-1">
+      <div class="exp-card-header">
+        <div class="exp-company">Deloitte</div>
+        <div class="exp-period">Jan 2021<br>Jul 2023</div>
+      </div>
+      <div class="exp-role">Solution Delivery Associate & Analyst — Cyber Risk Services</div>
+      <ul class="exp-bullets">
+        <li>Designed and executed a complex Active Directory migration strategy for 1,500+ workstations, 100,000+ users, and 5,000+ groups across three geographically dispersed domains.</li>
+        <li>Used Quest Binary Tree Migrator to ensure secure, seamless migration while mitigating risks throughout the process.</li>
+        <li>Led AD vulnerability assessment project, identifying and remediating critical security flaws to harden the organization's overall security posture.</li>
+        <li>Managed Hybrid AD, Azure AD (Entra ID), NDES, JAMF, Infoblox, PKI, Azure Virtual Networks, and logging via Splunk and Datadog.</li>
+        <li>Developed PowerShell and MySQL scripts to automate AD object analysis, anomaly detection, and security process improvement.</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-eyebrow reveal">// 02 — Technical Skills</div>
+  <h2 class="section-title reveal">BUILT TO<br>DEFEND</h2>
+
+  <div class="skills-layout">
+
+    <div class="skill-block reveal">
+      <div class="skill-block-title">Programming & Scripting</div>
+      <div class="skill-tags">
+        <span class="tag">Python</span>
+        <span class="tag">Java</span>
+        <span class="tag">C#</span>
+        <span class="tag">C / C++</span>
+        <span class="tag">PowerShell</span>
+        <span class="tag">JavaScript</span>
+        <span class="tag">Assembly</span>
+        <span class="tag">PHP</span>
+        <span class="tag">HTML / CSS</span>
+        <span class="tag">MySQL</span>
+      </div>
+    </div>
+
+    <div class="skill-block reveal reveal-delay-1">
+      <div class="skill-block-title">Cloud Security</div>
+      <div class="skill-tags">
+        <span class="tag">AWS Security</span>
+        <span class="tag">Azure Security</span>
+        <span class="tag">GCP</span>
+        <span class="tag">AWS EKS</span>
+        <span class="tag">Kubernetes</span>
+        <span class="tag">Docker</span>
+        <span class="tag">CloudFormation</span>
+        <span class="tag">Terraform</span>
+        <span class="tag">CI/CD</span>
+        <span class="tag">Azure Entra ID</span>
+      </div>
+    </div>
+
+    <div class="skill-block reveal reveal-delay-2">
+      <div class="skill-block-title">Security & Compliance</div>
+      <div class="skill-tags">
+        <span class="tag">Zscaler ZIA/ZDP</span>
+        <span class="tag">Microsoft Purview</span>
+        <span class="tag">DLP</span>
+        <span class="tag">IAM</span>
+        <span class="tag">PAM</span>
+        <span class="tag">PKI</span>
+        <span class="tag">EDR</span>
+        <span class="tag">NIST</span>
+        <span class="tag">OWASP</span>
+        <span class="tag">HIPAA</span>
+        <span class="tag">PCI DSS</span>
+        <span class="tag">HITRUST</span>
+        <span class="tag">GRC</span>
+        <span class="tag">SSDLC</span>
+      </div>
+    </div>
+
+    <div class="skill-block reveal">
+      <div class="skill-block-title">Security Tools</div>
+      <div class="skill-tags">
+        <span class="tag">Burp Suite</span>
+        <span class="tag">Nmap</span>
+        <span class="tag">Wireshark</span>
+        <span class="tag">Nessus</span>
+        <span class="tag">Kali Linux</span>
+        <span class="tag">Splunk</span>
+        <span class="tag">Elastic</span>
+        <span class="tag">Datadog</span>
+        <span class="tag">CyberArk</span>
+        <span class="tag">SailPoint</span>
+      </div>
+    </div>
+
+    <div class="skill-block reveal reveal-delay-1">
+      <div class="skill-block-title">Identity & Directory</div>
+      <div class="skill-tags">
+        <span class="tag">Active Directory</span>
+        <span class="tag">LDAP</span>
+        <span class="tag">Azure AD</span>
+        <span class="tag">NDES</span>
+        <span class="tag">JAMF</span>
+        <span class="tag">Infoblox</span>
+        <span class="tag">ServiceNow</span>
+        <span class="tag">MIP SDK</span>
+        <span class="tag">Sensitivity Labels</span>
+      </div>
+    </div>
+
+    <div class="skill-block reveal reveal-delay-2">
+      <div class="skill-block-title">Methodologies</div>
+      <div class="skill-tags">
+        <span class="tag">Penetration Testing</span>
+        <span class="tag">STRIDE</span>
+        <span class="tag">OSINT</span>
+        <span class="tag">Digital Forensics</span>
+        <span class="tag">Incident Response</span>
+        <span class="tag">Threat Modeling</span>
+        <span class="tag">Vuln Assessment</span>
+        <span class="tag">Cryptography</span>
+        <span class="tag">SSL Inspection</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+  <div class="section-eyebrow reveal">// 03 — Certifications</div>
+  <h2 class="section-title reveal">CERTIFIED.<br>VALIDATED.</h2>
+
+  <div class="certs-row">
+    <div class="cert-card reveal">
+      <div class="cert-icon">SEC+</div>
+      <div>
+        <div class="cert-name">CompTIA Security+</div>
+        <div class="cert-org">CompTIA</div>
+      </div>
+    </div>
+    <div class="cert-card reveal reveal-delay-1">
+      <div class="cert-icon">CCP</div>
+      <div>
+        <div class="cert-name">AWS Certified Cloud Practitioner</div>
+        <div class="cert-org">Amazon Web Services</div>
+      </div>
+    </div>
+    <div class="cert-card reveal reveal-delay-2">
+      <div class="cert-icon">AZ-500</div>
+      <div>
+        <div class="cert-name">Azure Security Engineer Associate</div>
+        <div class="cert-org">Microsoft</div>
+      </div>
+    </div>
+    <div class="cert-card reveal reveal-delay-3">
+      <div class="cert-icon">SCS</div>
+      <div>
+        <div class="cert-name">AWS Certified Security — Specialty</div>
+        <div class="cert-org">Amazon Web Services</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-eyebrow reveal">// 04 — Projects</div>
+  <h2 class="section-title reveal">BUILT FROM<br>GROUND UP</h2>
+
+  <div class="projects-stack">
+
+    <div class="project-card reveal">
+      <div class="project-num">01</div>
+      <div>
+        <div class="project-title">HIPAA-Compliant AWS Healthcare Application</div>
+        <p class="project-desc">Led a comprehensive security assessment for a cloud-based healthcare platform, prioritizing sensitive data protection and HIPAA compliance. Conducted deep evaluations of IAM, data encryption, network security, and vulnerability management — producing detailed reports and strategic infrastructure recommendations.</p>
+        <div class="skill-tags">
+          <span class="tag">AWS CloudFormation</span>
+          <span class="tag">CloudWatch</span>
+          <span class="tag">AWS Macie</span>
+          <span class="tag">KMS</span>
+          <span class="tag">AWS WAF</span>
+          <span class="tag">GuardDuty</span>
+          <span class="tag">Security Hub</span>
+          <span class="tag">AWS Inspector</span>
+          <span class="tag">HIPAA</span>
+          <span class="tag">ISO 27001</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card reveal reveal-delay-1">
+      <div class="project-num">02</div>
+      <div>
+        <div class="project-title">Secure Doctor's Office Appointment App on AWS EKS</div>
+        <p class="project-desc">Developed and deployed a fully functional appointment application on AWS ECR and EKS with Kubernetes orchestration. Enhanced with IAM roles for Kubernetes nodes, Secrets Manager for credential management, SSL for secure comms, horizontal pod autoscaling, and CloudWatch for monitoring and logging.</p>
+        <div class="skill-tags">
+          <span class="tag">AWS EKS</span>
+          <span class="tag">AWS ECR</span>
+          <span class="tag">Kubernetes</span>
+          <span class="tag">AWS IAM</span>
+          <span class="tag">Secrets Manager</span>
+          <span class="tag">SSL/TLS</span>
+          <span class="tag">CloudWatch</span>
+          <span class="tag">HPA</span>
+          <span class="tag">GitHub</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education" style="padding: 120px 48px;">
+  <div class="section-eyebrow reveal">// 05 — Education</div>
+  <h2 class="section-title reveal">FORGED IN<br>ACADEMIA</h2>
+  <div class="exp-card reveal" style="max-width: 800px;">
+    <div class="exp-card-header">
+      <div class="exp-company">University of Maryland</div>
+      <div class="exp-period">Aug 2023<br>May 2025</div>
+    </div>
+    <div class="exp-role">Master of Engineering in Cybersecurity · CGPA 3.97</div>
+    <ul class="exp-bullets">
+      <li>Cloud Security (AWS, Azure & GCP)</li>
+      <li>Secure Software Testing · Security Tools · Information Assurance</li>
+      <li>Networks & Protocols · Virtualization & Containers</li>
+      <li>Digital Forensics & Incident Response · Penetration Testing</li>
+      <li>Machine Learning in Cybersecurity</li>
+    </ul>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<div class="contact-section" id="contact">
+  <div class="contact-grid">
+    <div>
+      <p class="section-eyebrow reveal">// 06 — Contact</p>
+      <h2 class="contact-big reveal">LET'S<br>BUILD<br><span>SECURE.</span></h2>
+    </div>
+    <div class="contact-details reveal">
+      <div class="contact-item">
+        <span class="contact-label">Email</span>
+        <a href="mailto:chandraprakash.devasoth@gmail.com" class="contact-value">chandraprakash.devasoth@gmail.com</a>
+      </div>
+      <div class="contact-item">
+        <span class="contact-label">Phone</span>
+        <a href="tel:+12403513119" class="contact-value">(240) 351-3119</a>
+      </div>
+      <div class="contact-item">
+        <span class="contact-label">LinkedIn</span>
+        <a href="https://linkedin.com/in/chandra-prakash-devasoth-6509b9233" target="_blank" class="contact-value">linkedin.com/in/chandra-prakash-devasoth</a>
+      </div>
+      <div class="contact-item">
+        <span class="contact-label">Location</span>
+        <span class="contact-value">College Park, Maryland</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-text">© 2025 — All Rights Reserved</div>
+  <div class="footer-name">Chandra Prakash Devasoth</div>
+  <div class="footer-text">Cybersecurity Engineer</div>
+</footer>
+
+<script>
+  function toggleTheme() {
+    const html = document.documentElement;
+    html.setAttribute('data-theme', html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+  }
+
+  // Reveal on scroll
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
